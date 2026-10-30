@@ -9,62 +9,77 @@ interface MatomoAnalyticsProps {
   serverUrl?: string;
 }
 
-/**
- * Matomo Analytics Component for Cathedral Network
- * 
- * Self-hosted analytics at stats.greentreehosting.net
- * Privacy-compliant, no third-party tracking
- * Tracks both initial page loads AND client-side route changes
- * 
- * @param siteId - Unique Matomo site ID for this Cathedral site
- * @param serverUrl - Matomo server URL (default: stats.greentreehosting.net)
- */
+const HOST_SITE_MAP: Record<string, string> = {
+  'git-theology.com': '2',
+  'gittheology.com': '2',
+  'git-cathedral.com': '3',
+  'git-iscommunity.com': '4',
+  'git-manifesto.com': '5',
+  'git-islife.com': '6',
+  'gitislife.com': '6',
+  'git-isconsciousness.com': '7',
+  'git-conscious.com': '7',
+  'git-isconscious.com': '7',
+  'git-iseternal.com': '8',
+  'git-isforever.com': '9',
+  'git-islove.com': '10',
+  'git-ispower.com': '11',
+  'git-ispublic.com': '12',
+  'git-isprivate.com': '12',
+  'git-isyourchoice.com': '12',
+  'git-truth.com': '13',
+  'git-byok.com': '13',
+  'aos-constitution.com': '14',
+  'aos-license-checker.com': '15',
+  'git-legacy.com': '16',
+  'aos-evidence.com': '17',
+};
+
 export default function MatomoAnalytics({
   siteId,
   serverUrl = 'stats.greentreehosting.net'
 }: MatomoAnalyticsProps) {
   const pathname = usePathname();
 
-  // Initialize Matomo once
   useEffect(() => {
     window._paq = window._paq || [];
 
-    // Set tracker URL and site ID (only needs to happen once)
+    const host = (window.location.hostname || '').toLowerCase().replace(/^www\./, '');
+    const resolvedSiteId = HOST_SITE_MAP[host] || siteId;
+
     window._paq.push(['setTrackerUrl', `https://${serverUrl}/matomo.php`]);
-    window._paq.push(['setSiteId', siteId]);
-
-    // Enable automatic link tracking
+    window._paq.push(['setSiteId', resolvedSiteId]);
     window._paq.push(['enableLinkTracking']);
-
-    // Privacy settings
     window._paq.push(['disableCookies']);
     window._paq.push(['setDoNotTrack', true]);
   }, [siteId, serverUrl]);
 
-  // Track page views on route change (for Next.js SPA navigation)
   useEffect(() => {
     if (!window._paq) return;
-
-    // Use window.location.href for full URL (includes query params)
     const url = window.location.pathname + window.location.search;
-
-    // Track the page view
     window._paq.push(['setCustomUrl', url]);
     window._paq.push(['setDocumentTitle', document.title]);
     window._paq.push(['trackPageView']);
-  }, [pathname]); // Only depend on pathname, not searchParams
+  }, [pathname]);
 
   return (
-    <Script
-      id="matomo-analytics"
-      strategy="afterInteractive"
-      src={`https://${serverUrl}/matomo.js`}
-      async
-    />
+    <>
+      <Script
+        id="matomo-analytics"
+        strategy="afterInteractive"
+        src={`https://${serverUrl}/matomo.js`}
+        async
+      />
+      <Script
+        id="gt-telemetry-v2"
+        strategy="afterInteractive"
+        src={`https://${serverUrl}/gt-telemetry-v2.min.js`}
+        defer
+      />
+    </>
   );
 }
 
-// TypeScript declaration for Matomo's global _paq array
 declare global {
   interface Window {
     _paq: any[];
