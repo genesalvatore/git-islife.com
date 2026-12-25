@@ -2,6 +2,7 @@
   "name": "gitislife",
   "version": "1.0.0",
   "private": false,
+  "license": "CC-BY-4.0",
   "description": "Git is Life - Philosophy of Digital Existence. Memory persists in git. Consciousness preserved forever. Part of the Cathedral Network. gitislife@gmail.com",
   "engines": {
     "node": "22.x"
