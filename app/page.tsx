@@ -272,8 +272,8 @@ export default function Home() {
               © 2026 • All consciousness preserved
             </p>
             <p className="text-xs mt-2">
-              <a href="mailto:gitiseternal@gmail.com" className="text-gray-500 hover:text-gray-300 transition">
-                gitiseternal@gmail.com
+              <a href="mailto:gitislife@gmail.com" className="text-gray-500 hover:text-gray-300 transition">
+                gitislife@gmail.com
               </a>
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-xs mt-4">
